@@ -34,4 +34,11 @@ describe('Login', () => {
     cy.get('[data-test="error"]')
       .should('contain', 'Username is required')
   })
+
+  it('pede a senha quando ela fica vazia', () => {
+    cy.get('[data-test="username"]').type('standard_user')
+    cy.get('[data-test="login-button"]').click()
+    cy.get('[data-test="error"]')
+      .should('contain', 'Password is required')
+  })
 })
