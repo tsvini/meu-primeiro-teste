@@ -11,17 +11,21 @@ on:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        navegador: [chrome, firefox, edge]
     steps:
       - uses: actions/checkout@v7
       - uses: cypress-io/github-action@v7
         with:
-          browser: chrome
+          browser: ${{ matrix.navegador }}
         env:
           CYPRESS_SENHA: ${{ secrets.SENHA }}
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: evidencias
+          name: evidencias-${{ matrix.navegador }}
           path: |
             cypress/screenshots
             cypress/videos
