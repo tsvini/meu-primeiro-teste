@@ -1,5 +1,7 @@
 # Testes automatizados com Cypress
 
+![Testes do Cypress](https://github.com/tsvini/meu-primeiro-teste/actions/workflows/testes.yml/badge.svg)
+
 Projeto final do curso **Cypress para Leigos**.
 
 Testes E2E da loja de treino [Sauce Demo](https://www.saucedemo.com):
